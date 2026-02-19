@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENERATOR 2.0 - VIP</title>
+    <style>
+        body { background: #000; color: #00ff88; font-family: 'Courier New', monospace; text-align: center; padding: 20px; }
+        .panel { border: 2px solid #00ff88; border-radius: 15px; padding: 20px; background: rgba(0, 255, 136, 0.05); max-width: 400px; margin: auto; box-shadow: 0 0 20px #00ff8844; }
+        .option { display: flex; justify-content: space-between; margin: 15px 0; padding: 10px; border-bottom: 1px solid #111; }
+        .btn-open { background: #00ff88; color: #000; border: none; padding: 15px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: 15px; }
+        #loader { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 100; flex-direction: column; justify-content: center; align-items: center; }
+        .bar { width: 80%; height: 10px; border: 1px solid #00ff88; margin-top: 10px; }
+        .progress { width: 0%; height: 100%; background: #00ff88; transition: 0.1s; }
+    </style>
+</head>
+<body>
+
+<div id="loader">
+    <div id="status">INJETANDO SCRIPTS...</div>
+    <div class="bar"><div id="progress" class="progress"></div></div>
+</div>
+
+<div class="panel" id="main-site">
+    <h1>GENERATOR 2.0</h1>
+    <div class="option"><span>MIRA CHICLETE</span><input type="checkbox" id="c1"></div>
+    <div class="option"><span>ESTABILIZAR MIRA</span><input type="checkbox" id="c2"></div>
+    <div class="option"><span>REGEDIT MOBILE</span><input type="checkbox" id="c3" checked></div>
+    
+    <select id="device" style="width: 100%; padding: 10px; background: #111; color: #00ff88; border: 1px solid #00ff88; margin-bottom: 10px;">
+        <option>ANDROID (GLOBAL)</option>
+        <option>IPHONE (iOS VIP)</option>
+    </select>
+
+    <button class="btn-open" onclick="abrirJogo()">Abrir Free Fire</button>
+</div>
+
+<script>
+    function abrirJogo() {
+        const loader = document.getElementById('loader');
+        const progress = document.getElementById('progress');
+        loader.style.display = 'flex';
+        let width = 0;
+        let interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                document.getElementById('loader').style.display = 'none';
+                window.location.href = "android-app://com.dts.freefireth"; 
+                alert("Otimização Concluída! Abra o Free Fire agora.");
+            } else {
+                width++;
+                progress.style.width = width + '%';
+            }
+        }, 30);
+    }
+</script>
+</body>
+</html>
